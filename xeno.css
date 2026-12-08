@@ -1,0 +1,147 @@
+/* ============================================================
+   colorless.fyi 用 日記のCSS ― ゼノ（Dr. Xeno）ver.2
+   変更点: ノート罫線（1行ごと）/ 本文中央揃え / 流れる星空
+   ※星空は画像を使わず box-shadow の点で描く（サイトは
+     CSSの背景画像を表示しないため、その回避策）
+   ※JavaScript不使用。動きは CSS アニメーションのみ
+   ※管理者お知らせ・掲示板の上下リンクは隠さない（規約）
+   ============================================================ */
+
+:root {
+  --bg: #0c0d12;
+  --text: #e8e9ec;
+  --link: #b9c4d6;
+  --line: #3a3d45;
+  --name: #cfd6e4;
+  --time: #8b93a3;
+  --comment: #9fb4a8;
+  --quote: #a7a29a;
+}
+
+body.board-black.page-thread {
+  background: #0c0d12;
+  color: var(--text);
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  letter-spacing: 0.04em;
+  line-height: 2;
+  overflow-x: hidden;
+}
+
+/* ---- 流れる星空（奥の層：ゆっくり斜めに流れる） ---- */
+body.board-black.page-thread::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 1309px 228px rgba(235,240,252,0.5), 1518px 563px rgba(235,240,252,0.5), 457px 285px rgba(235,240,252,0.9), 209px 1116px rgba(235,240,252,0.5), 1209px 864px rgba(235,240,252,0.5), 61px 191px rgba(235,240,252,0.5), 476px 1034px rgba(235,240,252,0.9), 54px 1149px rgba(235,240,252,0.5), 1466px 1116px rgba(235,240,252,0.7), 451px 919px rgba(235,240,252,0.9), 569px 13px rgba(235,240,252,0.5), 1429px 865px rgba(235,240,252,0.7), 569px 318px rgba(235,240,252,0.5), 1563px 689px rgba(235,240,252,0.5), 189px 778px rgba(235,240,252,0.5), 735px 704px rgba(235,240,252,0.9), 541px 88px rgba(235,240,252,0.9), 940px 1098px rgba(235,240,252,0.5), 775px 161px rgba(235,240,252,0.9), 600px 740px rgba(235,240,252,0.9), 393px 142px rgba(235,240,252,0.5), 1354px 466px rgba(235,240,252,0.7), 163px 476px rgba(235,240,252,0.5), 778px 569px rgba(235,240,252,0.7), 1301px 747px rgba(235,240,252,0.5), 758px 727px rgba(235,240,252,0.5), 1372px 546px rgba(235,240,252,0.9), 1399px 146px rgba(235,240,252,0.9), 1300px 350px rgba(235,240,252,0.9), 1493px 501px rgba(235,240,252,0.5), 946px 777px rgba(235,240,252,0.7), 1310px 1140px rgba(235,240,252,0.5), 1402px 664px rgba(235,240,252,0.5), 469px 65px rgba(235,240,252,0.7), 821px 548px rgba(235,240,252,0.5), 432px 1161px rgba(235,240,252,0.9), 644px 435px rgba(235,240,252,0.9), 1022px 810px rgba(235,240,252,0.9), 939px 292px rgba(235,240,252,0.7), 285px 505px rgba(235,240,252,0.9), 1149px 1103px rgba(235,240,252,0.7), 1529px 1197px rgba(235,240,252,0.7), 1195px 817px rgba(235,240,252,0.7), 449px 283px rgba(235,240,252,0.9), 1010px 186px rgba(235,240,252,0.5), 224px 313px rgba(235,240,252,0.9), 327px 864px rgba(235,240,252,0.9), 130px 788px rgba(235,240,252,0.7), 1220px 958px rgba(235,240,252,0.9), 514px 1133px rgba(235,240,252,0.5), 1393px 234px rgba(235,240,252,0.9), 1099px 546px rgba(235,240,252,0.9), 696px 228px rgba(235,240,252,0.7), 890px 323px rgba(235,240,252,0.7), 6px 539px rgba(235,240,252,0.9), 1560px 365px rgba(235,240,252,0.9), 217px 611px rgba(235,240,252,0.9), 1039px 407px rgba(235,240,252,0.5), 765px 330px rgba(235,240,252,0.9), 1594px 1086px rgba(235,240,252,0.5), 1226px 663px rgba(235,240,252,0.7), 39px 229px rgba(235,240,252,0.7), 629px 490px rgba(235,240,252,0.5), 493px 1161px rgba(235,240,252,0.5), 175px 995px rgba(235,240,252,0.5), 1557px 1090px rgba(235,240,252,0.5), 262px 973px rgba(235,240,252,0.9), 338px 542px rgba(235,240,252,0.9), 1242px 866px rgba(235,240,252,0.5), 1104px 411px rgba(235,240,252,0.9);
+  animation: xeno-star-drift 110s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+/* ---- 流れる星空（手前の層：少し大きく、瞬く） ---- */
+body.board-black.page-thread::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 638px 817px rgba(235,240,252,0.9), 1330px 764px rgba(235,240,252,0.7), 1059px 924px rgba(235,240,252,0.5), 507px 460px rgba(235,240,252,0.5), 692px 43px rgba(235,240,252,0.9), 1134px 471px rgba(235,240,252,0.9), 451px 14px rgba(235,240,252,0.5), 1449px 120px rgba(235,240,252,0.5), 138px 64px rgba(235,240,252,0.7), 145px 1052px rgba(235,240,252,0.5), 570px 994px rgba(235,240,252,0.5), 1104px 270px rgba(235,240,252,0.9), 1169px 1180px rgba(235,240,252,0.7), 497px 968px rgba(235,240,252,0.7), 389px 193px rgba(235,240,252,0.5), 1349px 882px rgba(235,240,252,0.7), 867px 841px rgba(235,240,252,0.7), 1493px 110px rgba(235,240,252,0.9), 1338px 201px rgba(235,240,252,0.5), 824px 694px rgba(235,240,252,0.5), 509px 392px rgba(235,240,252,0.5), 1098px 918px rgba(235,240,252,0.5), 864px 375px rgba(235,240,252,0.7), 947px 511px rgba(235,240,252,0.5), 907px 1127px rgba(235,240,252,0.5), 103px 1107px rgba(235,240,252,0.5), 191px 484px rgba(235,240,252,0.5), 832px 994px rgba(235,240,252,0.7), 437px 821px rgba(235,240,252,0.5), 337px 776px rgba(235,240,252,0.5), 799px 543px rgba(235,240,252,0.7), 584px 866px rgba(235,240,252,0.9), 1496px 1138px rgba(235,240,252,0.9), 1471px 996px rgba(235,240,252,0.5), 388px 607px rgba(235,240,252,0.5), 119px 1186px rgba(235,240,252,0.9), 1110px 124px rgba(235,240,252,0.9), 642px 117px rgba(235,240,252,0.5), 1196px 976px rgba(235,240,252,0.9), 1087px 322px rgba(235,240,252,0.5);
+  animation: xeno-star-drift 70s linear infinite, xeno-twinkle 3.5s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes xeno-star-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-220px, 140px, 0); }
+}
+@keyframes xeno-twinkle {
+  from { opacity: 0.55; }
+  to   { opacity: 1; }
+}
+/* 動きを減らす設定の端末では星を止める */
+@media (prefers-reduced-motion: reduce) {
+  body.board-black.page-thread::before,
+  body.board-black.page-thread::after { animation: none; }
+}
+
+/* 書き込み等は星より手前に */
+.post, nav[aria-label="breadcrumb"], #board-footer { position: relative; z-index: 1; }
+
+body.board-black.page-thread nav[aria-label="breadcrumb"] {
+  font-size: 0.78em;
+  color: var(--time);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.6em;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+/* ---- 書き込み共通：ノートの紙面 ---- */
+.post {
+  background-color: rgba(20, 21, 27, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 1.1em 1.3em 1.4em;
+  margin: 1.2em auto;
+  max-width: 42em;
+}
+
+.post-head {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.5em;
+  margin-bottom: 0.4em;
+  font-size: 0.85em;
+  text-align: center;
+}
+.post-no { color: var(--time); }
+.name { color: var(--name); font-weight: 600; letter-spacing: 0.08em; }
+.time { color: var(--time); font-size: 0.9em; }
+
+/* ---- 本文：中央揃え＋1行ごとの罫線 ----
+   line-height(2) と罫線の間隔(2em)を一致させて、
+   文字が罫線の上に乗るようにしている */
+.post-body {
+  font-size: 0.98em;
+  text-align: center;
+  line-height: 2;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(2em - 1px),
+    rgba(185, 196, 214, 0.28) calc(2em - 1px),
+    rgba(185, 196, 214, 0.28) 2em
+  );
+  background-position: 0 0.35em;
+  padding-bottom: 0.4em;
+}
+.line-text { color: var(--text); }
+.comment-text { color: var(--comment); }
+.quote-text { color: var(--quote); }
+.anchor, .anchor-thread { color: var(--link); text-decoration: none; border-bottom: 1px dotted var(--link); }
+
+/* ---- 表紙（>>1） ---- */
+.post.first {
+  background-color: rgba(27, 29, 38, 0.94);
+  border: 1px solid #565b68;
+  outline: 1px solid #26282f;
+  outline-offset: 4px;
+  text-align: center;
+  padding: 2.2em 1.5em;
+}
+.post.first .name { font-size: 1.05em; letter-spacing: 0.2em; }
+.post.first .post-head { border-bottom: none; }
+/* 表紙（>>1）にはノート罫線を入れない */
+.post.first .post-body { background-image: none; }
+
+.privacy-toggle { color: var(--link); cursor: pointer; letter-spacing: 0.08em; }
+.privacy-content { border-left: 1px solid var(--line); padding-left: 1em; text-align: left; }
+
+.post-lock { border: 1px dashed #565b68; padding: 1em; }
+.post-lock-msg { color: var(--time); }
+
+#board-footer { color: var(--time); font-size: 0.8em; letter-spacing: 0.1em; text-align: center; }
+#board-footer a { color: var(--link); }
+a { color: var(--link); }
